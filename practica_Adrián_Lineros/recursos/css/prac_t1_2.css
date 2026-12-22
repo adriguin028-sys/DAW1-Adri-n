@@ -1,0 +1,112 @@
+/*En este CSS definimos los estilos específicos del ejercicio 2 utilizando únicamente Flex.
+  Ponemos color en las cajas base, organizamos las 3 filas de cajas azules con distintos espacios
+  y animaciones en las cajas azules. Por último colocamos las 12 cajas naranjas ingeriores alternando
+  su alineación vertical entre pares e impares.*/
+
+/*Color del fondo exterior para el ejercicio 2.*/
+#CajaBase {
+    background-color: greenyellow;
+}
+
+/*Color para el fondo interior de la base y organizamos la base interior en columna usando Flexbox.*/
+#CajaCentral {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 15px;
+}
+
+/*Fila general para las cajas azules.*/
+.filasAzules {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/*Fila 1: reparte espacios iguales entre elementos y los bordes.*/
+.fila1 {
+    justify-content: space-evenly;
+}
+
+/*Fila 2: pega los extremos y reparte el espacio entre cajas; con flex: 1 hacemos que cambie su posición a la altura adecuada.*/
+.fila2 {
+    justify-content: space-between;
+    flex: 1;
+}
+
+/*Fila 3: reparte espacios iguales entre elementos y deja un poco de espacio con los bordes.*/
+.fila3 {
+    justify-content: space-around;
+}
+
+/*Estilo común de cada caja azul.*/
+.cajaAzul {
+    width: 90px;
+    height: 90px;
+    background-color: blue;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+/*Animaciones al pasar el ratón en cada fila de cajas azules.*/
+/*En la primera fila, la caja gira 360 grados.*/
+.fila1 .cajaAzul:hover {
+    transform: rotate(360deg);
+}
+
+/*En la fila 2, la caja desaparece a la vez que aumenta.*/
+.fila2 .cajaAzul:hover {
+    opacity: 0;
+    transform: scale(1.4);
+}
+
+/*En la fila 3, la caja sube un poco hacia arriba.*/
+.fila3 .cajaAzul:hover {
+    top: -20px;
+}
+
+/*Conenedor de las 12 cajas con salto de línea automático.*/
+.contenedorNaranjas {
+    display: flex;
+    flex-wrap: wrap;
+    height: 110px;
+    gap: 10px;
+    width: 100%;
+}
+
+/*Cajas naranjas impares: alineadas arriba dentro de su línea flex.*/
+.cajaNaranjaImpar {
+    background-color: orange;
+    color: black;
+    width: 186px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    align-self: flex-start;
+}
+
+/*Cajas naranjas pares: alineadas abajo para queda un poco más bajas que las impares.*/
+.cajaNaranjaPar {
+    background-color: orange;
+    color: black;
+    width: 186px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    align-self: flex-end;
+}

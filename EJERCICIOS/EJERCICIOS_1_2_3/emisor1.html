@@ -1,0 +1,29 @@
+<!--adrian lineros alba, ejercicio 3--->
+<!DOCTYPE html>
+<html lang = "es">
+	<title> Emisor del Formulario</title>
+<body>
+	<center>
+		<form action = "receptor.html" method="get">
+			<fieldset>
+				<legend>Datos personales</legend>
+					<label for="fname">Nombre:</label>
+					<input type="text" id="fname" name="fname" maxlength="30" required><br><br>
+					<label for="lnames">Apellidos:</label>
+					<input type="text" id="lnames" name="lnames" maxlength="30" required><br><br>
+					<label for="FechaNacimiento">Fecha de Nacimiento:</label>
+					<input type="date" id="FechaNacimiento" name="FechaNacimiento"><br><br>
+			</fieldset>
+				
+			<fieldset>
+				<legend>Observaciones</legend>
+					<label for="CampoTextarea"></label>
+					<textarea id="CampoTextarea" name="CampoTextarea" rows="5" cols="6">
+					</textarea>
+			</fieldset>
+			<input type="reset" value="Reset" maxlength="250">
+			<input type="submit" value="Submit" maxlength="250">
+		</form>
+	</center>
+</body>
+</html>

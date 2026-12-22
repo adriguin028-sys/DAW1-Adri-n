@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 8</title>
+    <style>
+        .contenedor {
+            display: flex;
+            flex-direction: row;
+            width: 95%;
+            height: 80px;
+            border: 3px solid black;
+            background-color: lightgray;
+            gap: 10px
+        }
+
+        .contenedor2 {
+            display: flex;
+            flex-direction: row;
+            width: 95%;
+            height: 300px;
+            border: 3px solid black;
+            background-color: lightgray;
+            gap: 10px
+        }
+
+        .contenedor3 {
+            display: flex;
+            flex-direction: row;
+            width: 1150px;
+            height: 460px;
+            border: 3px solid black;
+        }
+
+        .contenedor > div {
+            border: 3px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor2 > div {
+            border: 3px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor3 > div {
+            border: 3px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor3 > div > div {
+            border: 3px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .caja1 {
+            width: 67px;
+            height: 67px;
+            background-color: aqua;
+        }
+
+        .caja2 {
+            width: 67px;
+            height: 67px;
+            background-color: yellow;
+        }
+
+        .caja3 {
+            width: 67px;
+            height: 67px;
+            background-color: green;
+        }
+
+        .caja4 {
+            width: 67px;
+            height: 67px;
+            background-color: brown;
+        }
+
+        .caja5 {
+            background-color: aqua;
+            width: 67px;
+            height: 80px;
+        }
+
+        .caja6 {
+            background-color: yellow;
+            width: 67px;
+            height: 30px;
+        }
+
+        .caja7 {
+            background-color: green;
+            width: 67px;
+            height: 50px;
+        }
+
+        .caja8 {
+            background-color: brown;
+            width: 67px;
+            height: 20px;
+        }
+
+        .caja9 {
+            background-color: aqua;
+            width: 67px;
+        }
+
+        .caja10 {
+            background-color: yellow;
+            width: 67px;
+        }
+
+        .caja11 {
+            background-color: green;
+            width: 67px;
+        }
+
+        .caja12 {
+            background-color: brown;
+            width: 67px;
+        }
+
+
+        .caja13 {
+            flex-grow: 0;
+            background-color: aqua;
+            width: 67px;
+        }
+
+        .caja14 {
+            flex-grow: 1;
+            background-color: yellow;
+            width: 67px;
+        }
+
+        .caja15 {
+            flex-grow: 2;
+            background-color: green;
+            width: 67px;
+        }
+
+        .caja16 {
+            flex-grow: 3;
+            background-color: brown;
+            width: 67px;
+        }
+
+
+
+        .caja17 {
+            flex-shrink: 0;
+            background-color: aqua;
+            width: 67px;
+        }
+
+        .caja18 {
+            flex-shrink: 1;
+            background-color: yellow;
+            width: 67px;
+        }
+
+        .caja19 {
+            flex-shrink: 2;
+            background-color: green;
+            width: 67px;
+        }
+
+        .caja20 {
+            flex-shrink: 3;
+            background-color: brown;
+            width: 67px;
+        }
+
+
+
+        .caja21 {
+            flex-basis: 0px;
+            background-color: aqua;
+            width: 67px;
+        }
+
+        .caja22 {
+            flex-basis: 60px;
+            background-color: yellow;
+            width: 67px;
+        }
+
+        .caja23 {
+            flex-basis: 90px;
+            background-color: green;
+            width: 67px;
+        }
+
+        .caja24 {
+            flex-basis: 120px;
+            background-color: brown;
+            width: 67px;
+        }
+
+        
+
+        .reverso {
+            flex-direction: row-reverse
+        }
+
+        .columna {
+            flex-direction: column;
+        }
+
+        .columnaReversa {
+            flex-direction: column-reverse;
+        }
+
+        .wrap {
+            flex-wrap: wrap;
+        }
+
+        .nowrap {
+            flex-wrap: nowrap;
+        }
+
+        .wrapReverso {
+            flex-wrap: wrap-reverse;
+        }
+
+        .between {
+            justify-content: space-between;
+        }
+
+        .around {
+            justify-content: space-around;
+        }
+
+        .evenly {
+            justify-content: space-evenly;
+        }
+
+        .flex-start {
+            align-items: flex-start;
+        }
+
+        .flex-end {
+            align-items: flex-end;
+        }
+
+        .baseline {
+            align-items: baseline;
+        }
+
+        .center {
+            align-items: center;
+        }
+
+        .stretch {
+            align-items: stretch;
+        }
+
+        .Contflex-start {
+            align-content: flex-start;
+        }
+
+        .Contflex-end {
+            align-content: flex-end;
+        }
+
+        .Contbetween {
+            align-content: space-between;
+        }
+
+        .Contcenter {
+            align-content: center;
+        }
+
+        .Contstretch {
+            align-content: stretch;
+        }
+
+        .Contaround {
+            align-content: space-around;
+        }
+
+        .self-start {
+            align-self: flex-start;
+        }
+
+        .self-end {
+            align-self: flex-end;
+        }
+
+        .self-center {
+            align-self: center;
+        }
+
+        .self-stretch {
+            align-self: flex-stretch;
+        }
+
+        .bloqueLinea {
+            width: 1600px;
+            height: 60px;
+        }
+
+        .bloqueCuadrado1 {
+            position: absolute;
+            width: 150px;
+            height: 200px;
+            margin-right: 1000px;
+        }
+
+        .bloqueCuadrado2 {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            margin-left: 300px
+        }
+
+        .bloqueEnmedio {
+            width: 250px;
+            height: 60px;
+            margin-right: 100px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1><center>EJERCICIOS FLEX</center></h1>
+    <h2>EJERCICIO 1</h2>
+    <p>Propiedad aplicada: <strong>flex-direction: row;</strong></p>
+    <div class="contenedor">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div><br><br><br>
+
+    <h2>EJERCICIO 2</h2>
+    <p>Propiedad aplicada: <strong>flex-direction: row-reverse;</strong></p>
+    <div class="contenedor reverso">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>flex-direction: column;</strong></p>
+    <div class="contenedor2 columna">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <br><br><br><br>
+
+    <p>Propiedad aplicada: <strong>flex-direction: column-reverse;</strong></p>
+    <br><br>
+    <div class="contenedor2 columnaReversa">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>flex-wrap: wrap;</strong></p>
+    <div class="contenedor2 wrap">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div><br><br><br><br><br><br>
+
+    <p>Propiedad aplicada: <strong>flex-wrap: nowrap;</strong></p>
+    <div class="contenedor nowrap">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div><br><br><br><br><br><br>
+
+    <p>Propiedad aplicada: <strong>flex-wrap: wrap-reverse;</strong></p><br><br><br><br>
+    <div class="contenedor2 wrapReverso">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>Justify-content: space-between;</strong></p>
+    <div class="contenedor between">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>Justify-content: space-around;</strong></p>
+    <div class="contenedor around">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>Justify-content: space-evenly;</strong></p>
+    <div class="contenedor evenly">
+        <div class="caja1">1</div>
+        <div class="caja2">2</div>
+        <div class="caja3">3</div>
+        <div class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-items: flex-start;</strong></p>
+    <div class="contenedor flex-start">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-items: flex-end;</strong></p>
+    <div class="contenedor flex-end">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-items: baseline;</strong></p>
+    <div class="contenedor baseline">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-items: center;</strong></p>
+    <div class="contenedor center">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-items: stretch;</strong></p>
+    <div class="contenedor stretch">
+        <div class="caja9">5</div>
+        <div class="caja10">6</div>
+        <div class="caja11">7</div>
+        <div class="caja12">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-content: flex-start;</strong></p>
+    <div class="contenedor2 Contflex-start wrap">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-content: flex-end;</strong></p>
+    <div class="contenedor2 Contflex-end wrap">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-content: space-between;</strong></p>
+    <div class="contenedor2 Contbetween wrap">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-content: center;</strong></p>
+    <div class="contenedor2 Contcenter wrap">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-content: stretch;</strong></p>
+    <div class="contenedor2 Contstretch wrap">
+        <div class="caja9">9</div>
+        <div class="caja10">10</div>
+        <div class="caja11">11</div>
+        <div class="caja12">12</div>
+        <div class="caja9">9</div>
+        <div class="caja10">10</div>
+        <div class="caja11">11</div>
+        <div class="caja12">12</div>
+        <div class="caja9">9</div>
+        <div class="caja10">10</div>
+        <div class="caja11">11</div>
+        <div class="caja12">12</div>
+        <div class="caja9">9</div>
+        <div class="caja10">10</div>
+        <div class="caja11">11</div>
+        <div class="caja12">12</div>
+        <div class="caja9">9</div>
+        <div class="caja10">10</div>
+        <div class="caja11">11</div>
+        <div class="caja12">12</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-content: space-around;</strong></p>
+    <div class="contenedor2 Contaround wrap">
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+        <div class="caja5">5</div>
+        <div class="caja6">6</div>
+        <div class="caja7">7</div>
+        <div class="caja8">8</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>order</strong></p>
+    <div class="contenedor">
+        <div style="order: 2" class="caja1">1</div>
+        <div style="order: 3" class="caja2">2</div>
+        <div style="order: 1" class="caja3">3</div>
+        <div style="order: 4" class="caja4">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>flex-grow</strong></p>
+    <div class="contenedor">
+        <div class="caja13">1</div>
+        <div class="caja14">2</div>
+        <div class="caja15">3</div>
+        <div class="caja16">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>flex-shrink</strong></p>
+    <div class="contenedor" style="width: 250px">
+        <div class="caja17">1</div>
+        <div class="caja18">2</div>
+        <div class="caja19">3</div>
+        <div class="caja20">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>flex-basis</strong></p>
+    <div class="contenedor" style="width: 250px">
+        <div class="caja21">1</div>
+        <div class="caja22">2</div>
+        <div class="caja23">3</div>
+        <div class="caja24">4</div>
+    </div>
+
+    <p>Propiedad aplicada: <strong>align-self</strong></p>
+    <div class="contenedor" style="width: 250px">
+        <div class="caja6 self-start">1</div>
+        <div class="caja7">2</div>
+        <div class="caja8 self-end">3</div>
+        <div class="caja9 self-stretch">4</div>
+    </div><br><br><br><br><br>
+
+    <h2>EJERCICIO 3</h2>
+
+    <div class="contenedor3 wrap">
+        <div class="bloqueLinea"></div>
+        <div class="bloqueLinea" style="height: 200px">
+            <div class="bloqueCuadrado1"></div>
+            <div class="bloqueCuadrado2">
+            </div>
+        </div>
+        <div class="bloqueLinea"></div>
+        <div class="bloqueLinea">
+            <div class="bloqueEnmedio"></div>
+        </div>
+        <div class="bloqueLinea"></div>
+    </div>
+
+</body>
+</html>

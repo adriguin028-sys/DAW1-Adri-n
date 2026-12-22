@@ -1,0 +1,84 @@
+<!--adrian lineros alba, ejercicio 3--->
+<!DOCTYPE html>
+<html lang = "es">
+<head>
+	<meta charset="UTF-8"
+	<title> Emisor 3 del Formulario</title>
+</head>
+<body>
+	<center>
+		<h1><img src = "ofertas.jpeg" width = "20%"></h1>
+		<form action = "receptor.html" method="get" target = "marco1">
+			<fieldset>
+				Modelos:<br>
+				<input type="radio" id="modelo1" name="modelos" value="Everest">
+				<label for="modelo1">Everest</label><br><br>
+
+				<input type="radio" id="modelo2" name="modelos" value="Kilimanjaro">
+				<label for="modelo2">Kilimanjaro</label><br><br>
+
+
+				<input type="radio" id="modelo3" name="modelos" value = "Aneto">
+				<label for="modelo3">Aneto</label><br><br>
+			</fieldset>
+
+
+			<fieldset>
+				Mesuras:<br>
+				<input type="radio" id="mesura1" name="mesuras" value="2.40">
+				<label for="mesura1">2.40</label><br><br>
+
+				<input type="radio" id="mesura2" name="mesuras" value="2.60">
+				<label for="mesura2">2.60</label><br><br>
+
+
+				<input type="radio" id="mesura3" name="mesuras" value = "2.80">
+				<label for="mesura3">2.80</label><br><br>
+
+				<input type="radio" id="mesura4" name="mesuras" value = "3.00">
+				<label for="mesura4">3.00</label><br><br>
+			</fieldset>
+
+
+			<fieldset>
+				Chaise Longue:<br>
+				<input type="radio" id="ChaiseLongue1" name="chaiselongues" value="Sin Chaise Longue">
+				<label for="ChaiseLongue1">Sin Chaise Longue</label><br><br>
+
+				<input type="radio" id="ChaiseLongue2" name="chaiselongues" value="A la izquierda">
+				<label for="ChaiseLongue2">A la izquierda</label><br><br>
+
+
+				<input type="radio" id="ChaiseLongue3" name="chaiselongues" value = "A la derecha">
+				<label for="ChaiseLongue3">A la derecha</label><br><br>
+			</fieldset>
+
+
+			<fieldset>
+				<label for="colorSeleccionado">Color:</label>
+				<input type="color" id="colorSeleccionado" name="color">
+			</fieldset>
+
+
+			<fieldset>
+				Opciones:<br>
+				<input type="checkbox" id="opcion1" name="opciones" value="Antitaques">
+				<label for="opcion1">Antitaques</label><br><br>
+
+				<input type="checkbox" id="opcion2" name="opciones" value="A prueba de animales">
+				<label for="opcion2">A prueba de animales</label><br><br>
+
+				<input type="checkbox" id="opcion3" name="opciones" value = "Electrificado">
+				<label for="opcion3">Electrificado</label><br><br>
+
+				<input type="checkbox" id="opcion4" name="opciones" value = "Bagul">
+				<label for="opcion4">Bagul</label><br><br>
+			</fieldset>
+
+			<input type="reset" value="Reinicia">
+			<input type="submit" value="Envio urgente">
+		</form>
+		<iframe name = "marco1" width = "75%" height =1200px></iframe>
+	</center>
+</body>
+</html>

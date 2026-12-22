@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 9</title>
+    <style>
+        * {
+            border: 2px black solid;
+        }
+        h1, h2, h3, h4, h5, h6, p, span, center {
+        border: none;
+        }
+        #main {
+            display: grid;
+            width: 720px;
+            height: 600px;
+            grid-template-columns: auto auto auto;
+            grid-template-rows: auto auto auto;
+            background-color: coral;
+        }
+
+        .item {
+            background-color: aqua;
+            padding: 16px;
+        }
+
+        .grid-filas-separadas {
+            display: grid;
+            grid-template-columns: 200px 1fr 2fr;
+            grid-template-rows: auto 120px;
+            grid-row-gap: 25px;
+        }
+
+        .grid-columnas-separadas {
+            display: grid;
+            grid-template-columns: 200px 1fr 2fr;
+            grid-template-rows: auto 120px;
+            grid-column-gap: 25px;
+        }
+
+        .grid-ambas-separadas {
+            display: grid;
+            grid-template-columns: 200px 1fr 2fr;
+            grid-template-rows: 120px 120px;
+            grid-gap: 25px;
+        }
+
+        .unir-columnas {
+            grid-column: 1/3;
+        }
+
+        .unir-filas {
+            grid-row: 1/3;
+        }
+
+        .unir-area {
+            grid-area: 2/1/4/3;
+        }
+
+        .grid-cuadricula {
+            display: grid;
+            grid-template-columns: 120px 120px;
+            grid-template-rows: 60px 60px;
+            grid-gap: 10px;
+            height: 220px;
+        }
+
+        .JustifyContent-start {
+            justify-content: start;
+        }
+        .JustifyContent-center {
+            justify-content: center;
+        }
+        .JustifyContent-end {
+            justify-content: end;
+        }
+        .JustifyContent-spaceBetween {
+            justify-content: space-between;
+        }
+        .JustifyContent-spaceAround {
+            justify-content: space-around;
+        }
+        .JustifyContent-spaceEvenly {
+            justify-content: space-evenly;
+        }
+
+
+        .AlignContent-start {
+            align-content: start;
+        }
+        .AlignContent-center {
+            align-content: center;
+        }
+        .AlignContent-end {
+            align-content: end;
+        }
+        .AlignContent-spaceBetween {
+            align-content: space-between;
+        }
+        .AlignContent-spaceAround {
+            align-content: space-around;
+        }
+
+
+        .JustifyItems-start {
+            justify-items: start;
+        }
+        .JustifyItems-center {
+            justify-items: center;
+        }
+        .JustifyItems-end {
+            justify-items: end;
+        }
+        .JustifyItems-stretch {
+            justify-items: stretch;
+        }
+
+
+
+        .AlignItems-start {
+            align-items: start;
+        }
+        .AlignItems-center {
+            align-items: center;
+        }
+        .AlignItems-end {
+            align-items: end;
+        }
+        .AlignItems-stretch {
+            align-items: stretch;
+        }
+
+
+
+        .JustifySelf-start {
+            justify-self: start;
+        }
+        .JustifySelf-center {
+            justify-self: center;
+        }
+        .JustifySelf-end {
+            justify-self: end;
+        }
+
+        .AlignSelf-start {
+            align-self: start;
+        }
+        .AlignSelf-center {
+            align-self: center;
+        }
+        .AlignSelf-end {
+            align-self: end;
+        }
+
+
+        .cuadrado {
+            display: grid;
+            justify-content: center;
+            align-content: center;
+        }
+
+        .c1 {
+            width: 150px;
+            height: 150px;
+            background-color: aqua;
+        }
+
+        .c2 {
+            width: 120px;
+            height: 120px;
+            background-color: yellow;
+        }
+
+        .c3 {
+            width: 100px;
+            height: 100px;
+            background-color: gray;
+        }
+
+        .c4 {
+            width: 80px;
+            height: 80px;
+            background-color: greenyellow;
+        }
+
+        .c5 {
+            width: 50px;
+            height: 50px;
+            background-color: orange;
+        }
+
+
+
+        .cuadroVerde {
+            display: grid;
+            grid-template-columns: 0.7fr 1.2fr 1.6fr 2fr;
+            grid-template-rows: 110px 210px 110px 210px;
+            row-gap: 20px;
+            column-gap: 50px;
+            padding: 18px;
+            width: 750px;
+            max-width: 100%;
+            background-color: green;
+            box-sizing: border-box;
+        }
+
+        .cuadroVerde > div {
+            background-color: white;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+
+        .bloque15 {
+            grid-column: 3/5;
+        }
+
+        .bloqueGrande {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 60px 60px 60px;
+            width: 700px;
+        }
+
+        .bloqueGrande > div {
+            border: 2px solid black;
+            box-sizing: border-box;
+        }
+
+        .gridC1 {
+            grid-column: 1/3;
+        }
+
+        .gridC2 {
+            grid-column: 3/5;
+        }
+
+        .gridC3 {
+            grid-column: 1/3;
+        }
+
+        
+
+        .gridR1 {
+            grid-column: 1;
+            grid-row: 1/4;
+        }
+        .gridR2 {
+            grid-column: 3;
+            grid-row: 1/3;
+        }
+        .gridR3 {
+            grid-column: 3;
+            grid-row: 3;
+        }
+        .gridR4 {
+            grid-column: 4;
+            grid-row: 1;
+        }
+        .gridR5 {
+            grid-column: 4;
+            grid-row: 2/4;
+        }
+
+
+        .gridCR1 {
+            grid-column: 1/3;
+            grid-row: 1/3;
+        }
+        .gridCR2 {
+            grid-column: 3;
+            grid-row: 1;
+        }
+        .gridCR3 {
+            grid-column: 3;
+            grid-row: 2;
+        }
+        .gridCR4 {
+            grid-column: 3;
+            grid-row: 3;
+        }
+        .gridCR5 {
+            grid-column: 4;
+            grid-row: 1/4;
+        }
+        .gridCR6 {
+            grid-column: 1;
+            grid-row: 3;
+        }
+        .gridCR7 {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+
+
+
+        .comicTitulo {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .comicTitulo {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .comicTitulo {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .comicIzquierda1 {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .comicCentro {
+            grid-column: 2/4;
+            grid-row: 1/3;
+        }
+
+        .comicDerecha1 {
+            grid-column: 4;
+            grid-row: 1;
+        }
+
+        .comicDerecha2 {
+            grid-column: 4;
+            grid-row: 2;
+        }
+
+        .comicIzquierdaAbajo {
+            grid-column: 1/3;
+            grid-row: 3;
+        }
+
+        .comicDerechaAbajo {
+            grid-column: 3/5;
+            grid-row: 3/5;
+        }
+
+        .comicPie1 {
+            grid-column: 1;
+            grid-row: 4;
+        }
+
+        .comicPie2 {
+            grid-column: 2;
+            grid-row: 4;
+        }
+
+        .bloqueGrande2 img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .bloqueGrande2 {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
+            grid-template-rows: 50px 120px 140px 50px;
+            width: 700px;
+        }
+    </style>
+</head>
+<body>
+    <h1>EJERCICIOS GRID</h1>
+    <h1>Ejercicio 1</h1>
+    <h2>Estructura 1</h2>
+    <center>
+        <div class="bloqueGrande">
+            <div class="gridC1"></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div class="gridC2"></div>
+            <div class="gridC1"></div>
+            <div></div>
+            <div></div>
+        </div>
+    </center>
+
+    <h2>Estructura 2</h2>
+    <center>
+        <div class="bloqueGrande">
+            <div class="gridR1"></div>
+            <div></div>
+            <div class="gridR2"></div>
+            <div class="gridR3"></div>
+            <div></div>
+            <div class="gridR4"></div>
+            <div></div>
+            <div class="gridR5"></div>
+        </div>
+    </center>
+
+
+    <h2>Estructura 3</h2>
+    <center>
+        <div class="bloqueGrande">
+            <div class="gridCR1"></div>
+            <div class="gridCR2"></div>
+            <div class="gridCR3"></div>
+            <div class="gridCR4"></div>
+            <div class="gridCR5"></div>
+            <div class="gridCR6"></div>
+            <div class="gridCR7"></div>
+        </div>
+    </center>
+
+    <h2>Estructura 4</h2>
+    <center>
+        <div class="bloqueGrande2">
+            <div class="comicTitulo">DAW1 2025</div>
+            <div class="comicIzquierda1"><img src="https://i.pinimg.com/736x/5c/9b/ce/5c9bceeee7bba7995f99d80b94bfb0c4.jpg" height="120px"></div>
+            <div class="comicCentro"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu75-eflJWsO9K2cXzVFfcfs2fvlVr4UcR2MvEfDXI3wV7NkQlOhlfJ7Q&s=10"></div>
+            <div class="comicDerecha1"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOwwEHuX0CMRKiZsHPKS6btY6AHbbNhC6XPg7LHDr1Ww&s"></div>
+            <div class="comicDerecha2"><img src="https://static.wikia.nocookie.net/jojo/images/1/1f/JosukeAnime.png/revision/latest?cb=20181215210112&path-prefix=es"></div>
+            <div class="comicIzquierdaAbajo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXpVzfS4sfLNhZbtkFG5LECH_LXSZHtgdmuQI5jYmo6icprD_wrM7Dktj7&s=10"></div>
+            <div class="comicDerechaAbajo"><img src="https://i.scdn.co/image/ab67616d0000b273d86d83191495efdbe2c6060a"></div>
+            <div class="comicPie1"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY5pUOB43756so5AAfDctVMDYYLNTIlQoasGK0Ern3-9nfswaTIW1VY1E&s=10"></div>
+            <div class="comicPie2"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1JOcS34eM8r4rYL8bk6AhPJQU3tnxTylqKx2s7M57B8w-zzK9mtHLoEw&s=10"></div>
+        </div>
+    </center>
+
+    <h1>Ejercicio 2</h1>
+    <h2>1. Grid base</h2>
+    <center>
+        <div id="main">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+            <div class="item">7</div>
+            <div class="item">8</div>
+            <div class="item">9</div>
+        </div>
+    </center>
+
+    <h2>2. Separación de filas</h2>
+    <div class="grid-filas-separadas">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+        <div class="item">7</div>
+        <div class="item">8</div>
+        <div class="item">9</div>
+    </div>
+
+    <h2>3. Separación de columnas</h2>
+    <div class="grid-columnas-separadas">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+        <div class="item">7</div>
+        <div class="item">8</div>
+        <div class="item">9</div>
+    </div>
+
+
+    <h2>4. Separación en ambas direcciones</h2>
+    <div class="grid-ambas-separadas">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+        <div class="item">7</div>
+        <div class="item">8</div>
+        <div class="item">9</div>
+    </div>
+
+    <h2>5. Unir columnas, filas y áreas</h2>
+    <h3>Unir columnas</h3>
+    <div class="grid-ambas-separadas">
+        <div class="item unir-columnas">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+    </div>
+
+    <h3>Unir filas</h3>
+    <div class="grid-ambas-separadas">
+        <div class="item unir-filas">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+    </div>
+
+    <h3>Unir área</h3>
+    <div class="grid-ambas-separadas">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item unir-area">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+
+
+    <h2>6. JustifyContent</h2>
+    <h3>JustifyContent-start</h3>
+    <div class="grid-cuadricula JustifyContent-start">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyContent-center</h3>
+    <div class="grid-cuadricula JustifyContent-center">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyContent-end</h3>
+    <div class="grid-cuadricula JustifyContent-end">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyContent-spaceBetween</h3>
+    <div class="grid-cuadricula JustifyContent-spaceBetween">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyContent-spaceAround</h3>
+    <div class="grid-cuadricula JustifyContent-spaceAround">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyContent-spaceEvenly</h3>
+    <div class="grid-cuadricula JustifyContent-spaceEvenly">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h2>7. AlignContent</h2>
+    <h3>AlignContent-start</h3>
+    <div class="grid-cuadricula AlignContent-start">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>AlignContent-center</h3>
+    <div class="grid-cuadricula AlignContent-center">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>AlignContent-end</h3>
+    <div class="grid-cuadricula AlignContent-end">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>AlignContent-spaceBetween</h3>
+    <div class="grid-cuadricula AlignContent-spaceBetween">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>AlignContent-spaceAround</h3>
+    <div class="grid-cuadricula AlignContent-spaceAround">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h2>8. JustifyItems</h2>
+    <h3>JustifyItems-start</h3>
+    <div class="grid-ambas-separadas JustifyItems-start">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyItems-center</h3>
+    <div class="grid-ambas-separadas JustifyItems-center">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyItems-end</h3>
+    <div class="grid-ambas-separadas JustifyItems-end">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h3>JustifyItems-stretch</h3>
+    <div class="grid-ambas-separadas JustifyItems-stretch">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+    </div>
+
+    <h2>9. AlignItems</h2>
+    <h3>AlignItems-start</h3>
+    <div class="grid-ambas-separadas AlignItems-start">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+
+    <h3>AlignItems-center</h3>
+    <div class="grid-ambas-separadas AlignItems-center">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+
+    <h3>AlignItems-end</h3>
+    <div class="grid-ambas-separadas AlignItems-end">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+
+    <h3>AlignItems-stretch</h3>
+    <div class="grid-ambas-separadas AlignItems-stretch">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+    </div>
+
+    <h2>10. JustifySelf y AlignSelf</h2>
+    <div class="grid-ambas-separadas">
+        <div class="item JustifySelf-start">1</div>
+        <div class="item JustifySelf-center">2</div>
+        <div class="item JustifySelf-end">3</div>
+        <div class="item AlignSelf-start">4</div>
+        <div class="item AlignSelf-center">5</div>
+        <div class="item AlignSelf-end">6</div>
+    </div>
+
+
+
+    <h1>Ejercicio 3</h1>
+    <center>
+        <div class="cuadrado c1">
+            <div class="cuadrado c2">
+                <div class="cuadrado c3">
+                    <div class="cuadrado c4">
+                        <div class="cuadrado c5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </center>
+
+    <h1>Ejercicio 4</h1>
+    <center>
+        <div class="cuadroVerde JustifyItems-stretch">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+            <div class="item">6</div>
+            <div class="item">7</div>
+            <div class="item">8</div>
+            <div class="item">9</div>
+            <div class="item">10</div>
+            <div class="item">11</div>
+            <div class="item">12</div>
+            <div class="item">13</div>
+            <div class="item">14</div>
+            <div class="bloque15">15</div>
+        </div>
+    </center>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio_6</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<style>
+
+    nav {
+        height: 36vh;
+    }
+
+    main {
+        height: 36vh;
+    }
+
+    input:enabled, select:enabled, textarea:enabled {
+        border: 2px solid blue;
+        padding: 5px;
+    }
+
+    input:disabled, select:disabled, textarea:disabled {
+        border: 2px solid red;
+        padding: 5px;
+    }
+
+</style>
+<body>
+    <header>
+        <h1>LA PEONZA - Centro de Formación</h1>
+    </header>
+
+    <nav class="nav-links">
+        <ol>
+            <li><a href="Ejercicio_6.html">Inicio</a></li><br>
+            <li><a href="Ejercicio_6_Cursos.html">Cursos</a></li><br>
+            <li><a href="Ejercicio_6_Instalaciones.html">Instalaciones</a></li><br>
+            <li><a href="Ejercicio_6_Contacto.html">Contacto</a></li><br><br>
+            <ol>
+                <li>Sub-elemento anidado</li>
+            </ol>
+        </ol>
+
+    </nav>
+    <main>
+
+        <div>
+            <form>
+                <h2>Contacto</h2><br>
+
+                <label for='Nombre'>Nombre:</label>
+                <input type="text" id="Nombre" name="nombres"><br><br>
+
+                <label for='Email'>Email:</label>
+                <input type="email" id="Email" name="correo"><br><br>
+                
+                <input type="text" value="Este campo está deshabilitado" disabled><br><br>
+
+                <input type="submit" value="Enviar">
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Centro de Formación La Peonza 2026</p>
+        <p>Contacto: </p>
+        <a href="Ejercicio_6_Contacto.html">Pulse aquí para ir a Contacto</a><br>
+        <p>Teléfono: 989 56 77 99</p>
+        <p>Correo: LaPeonzaTecnológica@gmail.com</p>
+        <a href="Ejercicio_6_Privacidad.html" class="privacidad">Privacidad</a><br><br>
+        Mapa: <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2069.571706648528!2d1.4284465313199772!3d38.91126281566264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x129946b96489cd97%3A0x52cd6ebf1b9d19e!2sInstituto%20de%20Ense%C3%B1anza%20Secundaria%20Santa%20Maria%20d'Eivissa!5e0!3m2!1ses!2ses!4v1793891178419!5m2!1ses!2ses" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!--Este es el ejercicio 1 de la práctica, donde no usamos ni flex ni grid,
+    Consiste en hacer una estructura con un encabezado arriba,
+    un navegador a la izquierda, un apartado lateral a la derecha, el contenido principal
+    (Main) en el centro, y el pie de página abajo.-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="recursos/css/prac_t1_comu.css">
+    <link rel="stylesheet" href="recursos/css/prac_t1_1.css">
+    <title>Ejercicio 1</title>
+</head>
+<body>
+    <!--Comenzamos haciendo la sección de pestañas para saltar a otros ejercicios.-->
+    <!--Metemos todo en el contenedor principal donde también van las pestañas.-->
+    <div class="contenedorPestañas">
+        <div class="pestañas"> <!--Metemos dentro otro contenedor para organizar bien las pestañas.-->
+            <a href="prac_t1_1.html" class="pestaña pestaña1">Ej1</a>
+            <a href="prac_t1_2.html" class="pestaña pestaña2">Ej2</a>
+            <a href="prac_t1_3.html" class="pestaña pestaña3">Ej3</a>
+            <a href="prac_t1_4.html" class="pestaña pestaña4">Ej4</a>
+        </div>
+        <!--Ahora, montamos la estructura de bloques con divs.-->
+        <div id="CajaBase"> <!--Primera parte de la base común de todos los ejercicios.-->
+            <div id="CajaCentral"> <!--Segunda parte de la base común, donde va el contenido de cada ejercicio.-->
+                <div id="Header"><P><b>HEADER</b></P></div>
+                <div id="Nav"><p><b>NAV</b></p></div>
+                <div id="Main"><p><b>MAIN</b></p></div>
+                <div id="Aside"><p><b>ASIDE</b></p></div>
+                <div id="Footer"><P><b>FOOTER</b></P></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

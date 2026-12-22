@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--Este es el ejercicio 2 de la práctica, donde solo podemos usar Flex.
+    Se trata de hacer 3 filas distintas de 4 cajas azules, la primera con
+    separación igual entre cajas y también en los extremos, la segunda fila, con 
+    separación repartida entre ellas, y la tercera fila, con separación igual entre 
+    cada caja pero con un poco en el inicio y el final.
+    Por último, añadir 12 cajas en la parte inferior de la página, alternando la altura
+    para que las impares estén un poco más arriba que las pares.-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="recursos/css/prac_t1_comu.css">
+    <link rel="stylesheet" href="recursos/css/prac_t1_2.css">
+    <title>Ejercicio 2</title>
+</head>
+<body>
+    <div class="contenedorPestañas">
+        <div class="pestañas">
+            <a href="prac_t1_1.html" class="pestaña pestaña1">Ej1</a>
+            <a href="prac_t1_2.html" class="pestaña pestaña2">Ej2</a>
+            <a href="prac_t1_3.html" class="pestaña pestaña3">Ej3</a>
+            <a href="prac_t1_4.html" class="pestaña pestaña4">Ej4</a>
+        </div>
+        <div id="CajaBase"> <!--Primera parte de la base común de todos los ejercicios.-->
+            <div id="CajaCentral"> <!--Segunda parte de la base común, donde va el contenido de cada ejercicio.-->
+                <div class="filasAzules fila1"> <!--Primera fila de las cajas azules.-->
+                    <div class="cajaAzul">1</div>
+                    <div class="cajaAzul">2</div>
+                    <div class="cajaAzul">3</div>
+                    <div class="cajaAzul">4</div>
+                </div>
+
+                <div class="filasAzules fila2"> <!--Segunda fila de las cajas azules.-->
+                    <div class="cajaAzul">1</div>
+                    <div class="cajaAzul">2</div>
+                    <div class="cajaAzul">3</div>
+                    <div class="cajaAzul">4</div>
+                </div>
+
+                <div class="filasAzules fila3"> <!--Tercera fila de las cajas azules.-->
+                    <div class="cajaAzul">1</div>
+                    <div class="cajaAzul">2</div>
+                    <div class="cajaAzul">3</div>
+                    <div class="cajaAzul">4</div>
+                </div>
+            <br>
+                <!--Contenedor de las 12 cajas naranjas, donde alternamos dos clases para jugar con
+                    la alineación vertical.-->
+                <div class="contenedorNaranjas">
+                    <div class="cajaNaranjaImpar">1</div>
+                    <div class="cajaNaranjaPar">2</div>
+                    <div class="cajaNaranjaImpar">3</div>
+                    <div class="cajaNaranjaPar">4</div>
+                    <div class="cajaNaranjaImpar">5</div>
+                    <div class="cajaNaranjaPar">6</div>
+                    <div class="cajaNaranjaImpar">7</div>
+                    <div class="cajaNaranjaPar">8</div>
+                    <div class="cajaNaranjaImpar">9</div>
+                    <div class="cajaNaranjaPar">10</div>
+                    <div class="cajaNaranjaImpar">11</div>
+                    <div class="cajaNaranjaPar">12</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+   * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        text-align: center;
+        padding: 20px;
+        height: 150px;
+        background: linear-gradient(135deg, #1f1c2c, #928dab); /* Degradado llamativo */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        padding: 15px 0;
+    }
+
+    h1 {
+        color:red;
+        font-size: 50px;
+        font-family: sans-serif;
+        letter-spacing: 1px;
+    }
+
+    nav {
+        width: 30%;
+        float: left;
+        padding: 20px;
+        background-color: greenyellow;
+    }
+
+    nav > ol > li {
+        color: green;
+    }
+
+    nav > ol > li:hover {
+        color: darkblue;
+        font-weight: bold;
+        transform: translateX(5px);
+    }
+
+    div {
+        border: 1px solid black;
+        margin: auto;
+        position: relative;
+    }
+
+    main {
+        width: 70%;
+        float: left;
+        padding: 20px;
+        background-color: aquamarine;
+    }
+
+    footer {
+        clear: both;
+        width: 100%;
+        background-color: orange;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    span {
+        float: right;
+        background-color: blue;
+        color: white;
+        padding: 2px 6px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    p, h3 {
+        padding: 2%
+    }
+
+    div span {
+        border: 1px solid black;
+    }
+
+    a:hover {
+        color: green;
+    }
+
+    footer a {
+        color: white;
+        text-decoration: underline;
+    }
+
+    footer a:hover {
+        color: yellow;
+    }
+
+    footer a:active {
+        color: purple;
+    }
+
+    .privacidad {
+        color: gray;
+        text-decoration: underline;
+    }
+
+    .privacidad:hover {
+        color: yellow;
+    }

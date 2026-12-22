@@ -1,0 +1,77 @@
+/*En este CSS pondremos toda la estructura base común de los 4 ejercicios: la caja 
+  base exterior e interior, y las pestañas.*/
+
+/*Reset básico para quitar márgenes y rellenos por defecto y contar bordes dentro del tamaño.*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    }
+
+/*Estructura general: la columna izquierda para las pestañas y el resto para el contenido.*/
+.contenedorPestañas {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto;
+}
+
+/*Base exterior de cada ejercicio, colocada en la segunda columna del grid.*/
+#CajaBase {
+    grid-column: 2;
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto;
+    padding-top: 3.5%;
+    }
+
+/*Contenedor interior común donde irá el contenido principal de cada ejercicio.*/
+#CajaCentral {
+    border: 1px solid black;
+    width: 90%;
+    height: 90%;
+    margin: 0 auto;
+    font-family: Arial, Helvetica, sans-serif;
+    }
+
+/*Bloque de pestañas del lateral izquierdo dividido entre 4 filas iguales.*/
+.pestañas {
+    grid-column: 1;
+    width: 60px;
+    height: 55vh;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+}
+
+/*Estilo general de cada pestaña.*/
+.pestaña {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding-top: 8px;
+    color: black;
+    font-size: 16px;
+}
+
+/*Colores de fondo de cada pestaña según el ejercicio.*/
+.pestaña1 {
+    background-color: orange;
+}
+
+.pestaña2 {
+    background-color: greenyellow;
+}
+
+.pestaña3 {
+    background-color: khaki;
+}
+
+.pestaña4 {
+    background-color: aqua;
+}
+
+/*El texto cambia a blanco cuando pulsas las pestañas.*/
+.pestaña:active{
+    color: white;
+}

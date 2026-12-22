@@ -1,0 +1,77 @@
+/*En este CSS definimos los estilos específicos del ejercicio 1 sin usar ni Flex ni Grid.
+  Configuramos los colores de las cajas base, las posiciones mediante floar y clear, 
+  el centrado del texto y el cambio de color al pasar el ratón.*/
+
+/*Colores específicos de la base y caja central para el ejercicio 1.*/
+#CajaBase {
+    background-color: orange;
+}
+#CajaCentral {
+    background-color: lightgray;
+    font-size: 20px;
+}
+
+/*Encabezado de arriba ocupando todo el ancho.*/
+#Header {
+    width: 100%;
+    height: 25%;
+    border: 1px solid black;
+}
+
+/*Navegación en la parte lateral izquierda.*/
+#Nav {
+    float: left;
+    width: 25%;
+    height: 50%;
+    border: 1px solid black;
+}
+
+/*Contenido principal en el centro.*/
+#Main {
+    float: left;
+    width: 50%;
+    height: 50%;
+    border: 1px solid black;
+}
+
+/*Apartado lateral a la derecha.*/
+#Aside {
+    float: right;
+    width: 25%;
+    height: 50%;
+    border: 1px solid black;
+}
+
+/*Pie de página abajo.*/
+#Footer {
+    clear: both;
+    width: 100%;
+    height: 25%;
+    border: 1px solid black;
+}
+
+/*Cada sección dentro de la tabla adoptará un color diferente según donde esté pasando el ratón.*/
+#Header:hover {
+    background-color: orangered;
+}
+
+#Nav:hover {
+    background-color: aqua;
+}
+
+#Main:hover {
+    background-color: yellow;
+}
+
+#Aside:hover {
+    background-color: fuchsia;
+}
+
+#Footer:hover {
+    background-color: goldenrod;
+}
+
+/*El texto que haya en cada sección estará centrado.*/
+#Header, #Nav, #Main, #Aside, #Footer {
+    text-align: center;
+}

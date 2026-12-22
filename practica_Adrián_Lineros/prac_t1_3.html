@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--Este es el ejercicio 3 de la práctica donde solo usaremos Grid.
+Se trata de hacer 3 paneles: uno arriba a la izquierda, donde haremos
+una tabla con grid, uniendo filas y columnas; arriba a la derecha otra
+tabla de 4 cajas pero sin uniones, donde al pasar el ratón por encima
+aparece la imagen de un perrete; y el último panel que está debajo, 
+este panel tendrá una forma por defecto que será una caja normal pero 
+con dos colores diferentes mostrando una escalera, cuando el ratón se 
+posa sobre un color de esta escalera, toda la fila se vuelve de ese 
+mismo color.-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="recursos/css/prac_t1_comu.css">
+    <link rel="stylesheet" href="recursos/css/prac_t1_3.css">
+    <title>Ejercicio 3</title>
+
+</head>
+<body>
+    <div class="contenedorPestañas">
+        <div class="pestañas">
+            <a href="prac_t1_1.html" class="pestaña pestaña1">Ej1</a>
+            <a href="prac_t1_2.html" class="pestaña pestaña2">Ej2</a>
+            <a href="prac_t1_3.html" class="pestaña pestaña3">Ej3</a>
+            <a href="prac_t1_4.html" class="pestaña pestaña4">Ej4</a>
+        </div>
+        <div id="CajaBase"> <!--Primera parte de la base común de todos los ejercicios.-->
+            <div id="CajaCentral"> <!--Segunda parte de la base común, donde va el contenido de cada ejercicio.-->
+                <!--Panel izquierdo con las cajas verdes combinadas en el grid.-->
+                <div class="panelIzquierda">
+                    <div class="cajaVerde">1</div>
+                    <div class="cajaVerde">2</div>
+                    <div class="cajaVerde">3</div>
+                    <div class="cajaVerde caja4">4</div>
+                    <div class="cajaVerde">5</div>
+                    <div class="cajaVerde caja6">6</div>
+                    <div class="cajaVerde caja9">9</div>
+                    <div class="cajaVerde caja7">7</div>
+                    <div class="cajaVerde caja8">8</div>
+                </div>
+                <!--Panel derecho con las 4 cajas naranjas para el hover.-->
+                <div class="panelDerecha">
+                    <div class="cajaNaranja"></div>
+                    <div class="cajaNaranja"></div>
+                    <div class="cajaNaranja"></div>
+                    <div class="cajaNaranja"></div>
+                </div>
+
+                <!--Panel inferior en forma de escalera con dos colores que cambian al color contrario al pasar el ratón.-->
+                <div class="panelInferior">
+                    <div class="escaleraNaranja fila1N"></div>
+                    <div class="escaleraVerde fila1V"></div>
+                    <div class="escaleraNaranja fila2N"></div>
+                    <div class="escaleraVerde fila2V"></div>
+                    <div class="escaleraNaranja fila3N"></div>
+                    <div class="escaleraVerde fila3V"></div>
+                    <div class="escaleraNaranja fila4N"></div>
+                    <div class="escaleraVerde fila4V"></div>
+                    <div class="escaleraNaranja fila5N"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
